@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompyuter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background-image: url(https://remontcompa.ru/uploads/posts/2021-02/1614261161_skrin_1.jpg);
+        }
+
+        /* Login Screen */
+        #loginScreen {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            min-width: 350px;
+        }
+
+        .user-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        .login-box h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .login-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .login-box input:focus {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Desktop */
+        #desktop {
+            display: none;
+            height: 100vh;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2387CEEB;stop-opacity:1" /><stop offset="100%" style="stop-color:%234682B4;stop-opacity:1" /></linearGradient></defs><rect width="1920" height="1080" fill="url(%23grad1)"/><circle cx="300" cy="200" r="150" fill="white" opacity="0.1"/><circle cx="1600" cy="800" r="200" fill="white" opacity="0.08"/><path d="M 0,400 Q 480,300 960,400 T 1920,400 L 1920,1080 L 0,1080 Z" fill="%23228B22" opacity="0.3"/><rect x="400" y="500" width="200" height="300" fill="%238B4513" opacity="0.4"/><ellipse cx="500" cy="500" rx="120" ry="150" fill="%23228B22" opacity="0.5"/><circle cx="1400" cy="150" r="80" fill="%23FFD700" opacity="0.6"/></svg>');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-direction: column;
+        }
+
+        .desktop-icons {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 100px);
+            gap: 30px;
+            align-content: start;
+        }
+
+        .icon {
+            width: 80px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon:hover {
+            transform: scale(1.1);
+        }
+
+        .icon-image {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-label {
+            color: white;
+            font-size: 12px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            font-weight: 500;
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .start-button {
+            width: 50px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        .start-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .taskbar-time {
+            margin-left: auto;
+            color: white;
+            font-size: 14px;
+            padding: 0 15px;
+        }
+
+        /* Window */
+        .window {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+
+        .window-title {
+            font-weight: 500;
+        }
+
+        .window-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0 8px;
+            opacity: 0.8;
+        }
+
+        .window-controls button:hover {
+            opacity: 1;
+        }
+
+        .window-content {
+            padding: 20px;
+            flex: 1;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="user-icon">👤</div>
+            <h2>Nurik</h2>
+            <input 
+                type="text" 
+                id="usernameInput" 
+                placeholder="Foydalanuvchi nomini kiriting" 
+                autocomplete="off"
+            >
+            <div class="error-message" id="errorMessage">
+                Noto'g'ri foydalanuvchi nomi! "Nurik" ni kiriting.
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop">
+        <div class="desktop-icons">
+            <div class="icon" onclick="openWindow('Computer')">
+                <div class="icon-image">💻</div>
+                <div class="icon-label">Kompyuter</div>
+            </div>
+            <div class="icon" onclick="openWindow('Documents')">
+                <div class="icon-image">📁</div>
+                <div class="icon-label">Hujjatlar</div>
+            </div>
+            <div class="icon" onclick="openWindow('Pictures')">
+                <div class="icon-image">🖼️</div>
+                <div class="icon-label">Rasmlar</div>
+            </div>
+            <div class="icon" onclick="openWindow('Music')">
+                <div class="icon-image">🎵</div>
+                <div class="icon-label">Musiqa</div>
+            </div>
+            <div class="icon" onclick="openWindow('Settings')">
+                <div class="icon-image">⚙️</div>
+                <div class="icon-label">Sozlamalar</div>
+            </div>
+            <div class="icon" onclick="openWindow('Browser')">
+                <div class="icon-image">🌐</div>
+                <div class="icon-label">Brauzer</div>
+            </div>
+        </div>
+
+        <!-- Window -->
+        <div class="window" id="appWindow">
+            <div class="window-header" id="windowHeader">
+                <span class="window-title" id="windowTitle">Dastur</span>
+                <div class="window-controls">
+                    <button onclick="closeWindow()">✕</button>
+                </div>
+            </div>
+            <div class="window-content" id="windowContent">
+                Bu yerda dastur oynasi ochiladi
+            </div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <button class="start-button" title="Start">⊞</button>
+            <div class="taskbar-time" id="clock"></div>
+        </div>
+    </div>
+
+    <script>
+        const loginScreen = document.getElementById('loginScreen');
+        const desktop = document.getElementById('desktop');
+        const usernameInput = document.getElementById('usernameInput');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Login functionality
+        usernameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        function login() {
+            const username = usernameInput.value.trim();
+            
+            if (username.toLowerCase() === 'nurik') {
+                loginScreen.style.display = 'none';
+                desktop.style.display = 'flex';
+                startClock();
+            } else {
+                errorMessage.style.display = 'block';
+                usernameInput.value = '';
+                usernameInput.focus();
+                
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Clock
+        function startClock() {
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+
+        // Window management
+        function openWindow(appName) {
+            const appWindow = document.getElementById('appWindow');
+            const windowTitle = document.getElementById('windowTitle');
+            const windowContent = document.getElementById('windowContent');
+            
+            windowTitle.textContent = appName;
+            
+            const content = {
+                'Computer': '<h3>Kompyuter</h3><p>💾 Disk C: 250 GB</p><p>💾 Disk D: 500 GB</p>',
+                'Documents': '<h3>Hujjatlar</h3><p>📄 Fayl1.docx</p><p>📄 Fayl2.pdf</p><p>📄 Taqdimot.pptx</p>',
+                'Pictures': '<h3>Rasmlar</h3><p>🖼️ Rasm1.jpg</p><p>🖼️ Rasm2.png</p><p>🖼️ Foto.jpg</p>',
+                'Music': '<h3>Musiqa</h3><p>🎵 Qo\'shiq1.mp3</p><p>🎵 Qo\'shiq2.mp3</p>',
+                'Settings': '<h3>Sozlamalar</h3><p>🔧 Tizim</p><p>🎨 Ko\'rinish</p><p>🔒 Xavfsizlik</p>',
+                'Browser': '<h3>Brauzer</h3><p>🌐 Yangi tab</p><p>📚 Xatcho\'plar</p>'
+            };
+            
+            windowContent.innerHTML = content[appName] || '<p>Dastur yuklanmoqda...</p>';
+            appWindow.style.display = 'flex';
+        }
+
+        function closeWindow() {
+            document.getElementById('appWindow').style.display = 'none';
+        }
+
+        // Draggable window
+        let isDragging = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+
+        const windowHeader = document.getElementById('windowHeader');
+        const appWindow = document.getElementById('appWindow');
+
+        windowHeader.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+
+        function dragStart(e) {
+            initialX = e.clientX - appWindow.offsetLeft;
+            initialY = e.clientY - appWindow.offsetTop;
+            isDragging = true;
+        }
+
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+                
+                appWindow.style.left = currentX + 'px';
+                appWindow.style.top = currentY + 'px';
+                appWindow.style.transform = 'none';
+            }
+        }
+
+        function dragEnd() {
+            isDragging = false;
+        }
+
+        // Focus on input when page loads
+        window.onload = function() {
+            usernameInput.focus();
+        };
+    </script>
+</body>
+</html>
